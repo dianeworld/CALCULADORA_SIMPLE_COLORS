@@ -1,0 +1,223 @@
+/* Reset y variables */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --font-text: 'Source Sans 3', sans-serif;
+    --font-title: 'Montserrat Alternates', 'Space Grotesk', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+
+    --color-bg: #0f2027;
+    --color-bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    --color-neon: #39FF88;
+    --color-text: #f5f5f5;
+    --color-card: #111;
+}
+
+/* Body */
+body {
+    font-family: var(--font-text);
+    color: var(--color-text);
+    background: var(--color-bg);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+/* NAV */
+nav {
+    background: #111;
+    padding: 1rem;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-neon);
+}
+
+/* HERO */
+.hero {
+    background: var(--color-bg-gradient);
+    color: var(--color-neon);
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.hero__text h1 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--color-neon);
+    margin-bottom: 1rem;
+}
+
+.hero__text p {
+    font-size: 1.2rem;
+    color: #ddd;
+}
+
+/* Hero image */
+.hero__image img {
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto 0;
+    display: block;
+    border-radius: 12px;
+}
+
+/* LÍNEA TEMPORAL */
+.timeline {
+    padding: 2rem 1rem;
+    text-align: center;
+    background: #111;
+}
+
+.timeline-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--color-neon);
+    margin-bottom: 2rem;
+}
+
+.timeline__container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline__event {
+    background: #222;
+    padding: 1rem;
+    border-left: 4px solid var(--color-neon);
+    border-radius: 8px;
+}
+
+.timeline__year {
+    font-weight: 700;
+    color: var(--color-neon);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* CARDS PROGRAMADORAS */
+.programadoras {
+    padding: 2rem 1rem;
+}
+
+.programadoras h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--color-neon);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.programadoras__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.programadoras__card {
+    background: var(--color-card);
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.programadoras__card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px var(--color-neon);
+}
+
+.programadoras__card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.programadoras__card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+    color: var(--color-neon);
+}
+
+.programadoras__card h4 {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 0.5rem;
+}
+
+.programadoras__card p {
+    font-size: 0.95rem;
+    line-height: 1.4rem;
+    color: #ddd;
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    color: var(--color-text);
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+/* Responsive */
+@media(min-width:768px) {
+    .hero__content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .hero__text {
+        flex: 1;
+        text-align: left;
+    }
+
+    .hero__image img {
+        margin: 0;
+    }
+
+    .timeline__container {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .timeline__event {
+        width: 200px;
+        margin: 0 1rem;
+    }
+
+    .programadoras__cards {
+        flex-direction: row;
+    }
+
+    .programadoras__card {
+        flex: 1;
+    }
+}
